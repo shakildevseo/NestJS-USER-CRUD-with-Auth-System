@@ -1,0 +1,50 @@
+
+generator client {
+  provider = "prisma-client-js"
+
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+
+enum Role {
+  user 
+  admin
+}
+
+enum Status {
+  active
+  inactive
+  banned
+}
+
+
+enum Gender {
+  Male
+  Female
+}
+
+
+model User {
+  id    Int @id @default(autoincrement())
+  username String @unique
+  firstName String
+  lastName String
+  email String @unique
+  password String
+  phone String? @unique
+  role Role @default(user)
+  status Status @default(active)
+  gender Gender?
+  trashed Boolean @default(false)
+
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+  @@index([username])
+  @@map("users")
+}
